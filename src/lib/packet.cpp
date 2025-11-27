@@ -26,6 +26,21 @@ bool Packet::operator!=(const Packet& other) const{
 
 namespace{
 
+    bool compareVersions(const std::string& v1, const std::string& v2) {
+    std::vector<int> parts1 = parseVersion(v1);
+    std::vector<int> parts2 = parseVersion(v2);
+    
+    for (size_t i = 0; i < std::max(parts1.size(), parts2.size()); ++i) {
+        int num1 = (i < parts1.size()) ? parts1[i] : 0;
+        int num2 = (i < parts2.size()) ? parts2[i] : 0;
+        
+        if (num1 != num2) {
+            return num1 > num2;
+        }
+    }
+    return false;
+}
+
     std::vector<int> parseVersion(const std::string& version) {
     std::vector<int> parts;
     std::stringstream ss(version);
@@ -41,4 +56,5 @@ namespace{
     return parts;
 }
 
+    
 }
