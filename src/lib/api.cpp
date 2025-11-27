@@ -2,6 +2,7 @@
 #include <curl/curl.h>
 #include <stdexcept>
 #include <json/json.h>
+#include <sstream>
 
 static size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* data) {
     data->append((char*)contents, size * nmemb);
