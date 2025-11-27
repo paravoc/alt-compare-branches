@@ -56,5 +56,22 @@ namespace{
     return parts;
 }
 
+bool compareReleases(const std::string& r1, const std::string& r2) {
+    int num1 = extractReleaseNumber(r1);
+    int num2 = extractReleaseNumber(r2);
+    return num1 > num2;
+}
+
+int extractReleaseNumber(const std::string& release) {
+    if (release.length() >= 4 && release.substr(0, 3) == "alt") {
+        try {
+            return std::stoi(release.substr(3));
+        } catch (...) {
+            return 0;
+        }
+    }
+    return 0;
+}
+
     
 }
