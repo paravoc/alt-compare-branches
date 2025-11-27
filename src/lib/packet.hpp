@@ -32,4 +32,9 @@ public:
 
     bool operator==(const Packet& other) const;
     bool operator!=(const Packet& other) const;
+
+    bool compareVersions(const std::string& v1, const std::string& v2) const;
+    bool compareReleases(const std::string& r1, const std::string& r2) const;
+    std::vector<int> parseVersion(const std::string& version) const;
+    int extractReleaseNumber(const std::string& release) const;
 };

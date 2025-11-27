@@ -31,9 +31,9 @@ bool Packet::compareDate(const Packet& other) const{
     return compareReleases(release_, other.release_);
 }
 
-namespace{
 
-    bool compareVersions(const std::string& v1, const std::string& v2) {
+
+    bool Packet::compareVersions(const std::string& v1, const std::string& v2) const{
     std::vector<int> parts1 = parseVersion(v1);
     std::vector<int> parts2 = parseVersion(v2);
     
@@ -48,7 +48,7 @@ namespace{
     return false;
 }
 
-    std::vector<int> parseVersion(const std::string& version) {
+    std::vector<int> Packet::parseVersion(const std::string& version) const{
     std::vector<int> parts;
     std::stringstream ss(version);
     std::string part;
@@ -63,13 +63,13 @@ namespace{
     return parts;
 }
 
-bool compareReleases(const std::string& r1, const std::string& r2) {
+bool Packet::compareReleases(const std::string& r1, const std::string& r2) const{
     int num1 = extractReleaseNumber(r1);
     int num2 = extractReleaseNumber(r2);
     return num1 > num2;
 }
 
-int extractReleaseNumber(const std::string& release) {
+int Packet::extractReleaseNumber(const std::string& release) const{
     if (release.length() >= 4 && release.substr(0, 3) == "alt") {
         try {
             return std::stoi(release.substr(3));
@@ -81,4 +81,3 @@ int extractReleaseNumber(const std::string& release) {
 }
 
     
-}
