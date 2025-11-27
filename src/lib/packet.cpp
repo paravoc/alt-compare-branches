@@ -12,6 +12,14 @@ Packet::Packet(const Json::Value& json) {
     buildtime_ = json["buildtime"].asInt64();
 }
 
-std::string Packet::getVersionRelease() const {
+std::string Packet::getVersionRelease() const{
     return version_ + "-" + release_;
+}
+
+bool Packet::operator==(const Packet& other) const{
+    return name_ == other.name_ and version_ == other.version_ and release_ == other.release_ and arch_ == other.arch_;
+}
+
+bool Packet::operator!=(const Packet& other) const{
+    return (*this == other);
 }
