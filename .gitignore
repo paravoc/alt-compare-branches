@@ -1,0 +1,7 @@
+build/
+*.so
+*.so.*
+*.o
+*.a
+altlinux-compare-branches
+.vscode/
