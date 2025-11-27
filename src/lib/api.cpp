@@ -1,6 +1,7 @@
 #include "api.hpp"
 #include <curl/curl.h>
 #include <stdexcept>
+#include <json/json.h>
 
 static size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* data) {
     data->append((char*)contents, size * nmemb);
@@ -31,3 +32,23 @@ std::string API::downloadFromAPI(const std::string& branch) {
     return response;
 }
 
+std::vector<Packet> API::parseJSON(const std::string& jsonData) {
+    Json::CharReaderBuilder readerBuilder;
+    Json::Value root;
+    std::string errors;
+    
+    std::istringstream jsonStream(jsonData);
+
+    if (!Json::parseFromStream(readerBuilder, jsonStream, &root, &errors)) {
+        throw std::runtime_error("JSON parse error: " + errors);
+    }
+
+    Json::Value packagesArray = root["packages"];
+    std::vector<Packet> packages;
+    
+    for (auto& packageJson : packagesArray) {
+        packages.emplace_back(packageJson);
+    }
+    
+    return packages;
+}
