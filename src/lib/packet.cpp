@@ -11,3 +11,7 @@ Packet::Packet(const Json::Value& json) {
     epoch_ = json["epoch"].asInt();
     buildtime_ = json["buildtime"].asInt64();
 }
+
+std::string Packet::getVersionRelease() const {
+    return version_ + "-" + release_;
+}
