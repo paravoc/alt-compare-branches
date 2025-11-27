@@ -24,6 +24,13 @@ bool Packet::operator!=(const Packet& other) const{
     return (*this == other);
 }
 
+bool Packet::compareDate(const Packet& other) const{
+    if (version_ != other.version_) {
+        return compareVersions(version_, other.version_);
+    }
+    return compareReleases(release_, other.release_);
+}
+
 namespace{
 
     bool compareVersions(const std::string& v1, const std::string& v2) {
