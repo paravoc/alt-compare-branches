@@ -23,3 +23,22 @@ bool Packet::operator==(const Packet& other) const{
 bool Packet::operator!=(const Packet& other) const{
     return (*this == other);
 }
+
+namespace{
+
+    std::vector<int> parseVersion(const std::string& version) {
+    std::vector<int> parts;
+    std::stringstream ss(version);
+    std::string part;
+    
+    while (std::getline(ss, part, '.')) {
+        try {
+            parts.push_back(std::stoi(part));
+        } catch (...) {
+            parts.push_back(0);
+        }
+    }
+    return parts;
+}
+
+}
