@@ -4,6 +4,14 @@
 #include <json/json.h>
 #include <sstream>
 
+
+std::vector<Packet> API::getBranchPackages(const std::string& branch) {
+    std::string jsonData = downloadFromAPI(branch);
+    std::vector<Packet> packages = parseJSON(jsonData);
+    
+    return packages;
+}
+
 static size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* data) {
     data->append((char*)contents, size * nmemb);
     return size * nmemb;
