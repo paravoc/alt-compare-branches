@@ -22,31 +22,29 @@ receiving files via various network protocols, including http and ftp.
 ./package-comparator sisyphus p11 result.json
 ./package-comparator p9 p10 output.json
 ```
-#Installation
-
-##Install Dependencies
+# Instalation
+## Install Dependencies
 ```
 sudo apt-get install g++ cmake make libcurl-devel jsoncpp-devel
 ```
-
-##Build from Source
+## Build from Source
 ```
 git clone https://github.com/paravoc/alt-compare-branches.git
 cd alt-compare-branches
 mkdir build && cd build
-cmake .. && make
+cmake .. && make  
 ```
-#Container Usage
-##Build with Podman
+# Container Usage
+## Build with Podman
 ```
 sudo podman build -t branch-comparator .
 sudo podman run --rm branch-comparator
 ```
-##Custom Branches in Container
+## Custom Branches in Container
 ```
 sudo podman run --rm branch-comparator ./build/package-comparator sisyphus p11 /app/custom_result.json
 ```
-#Output Format
+# Output Format
 ```
 {
   "x86_64": {
@@ -75,7 +73,7 @@ sudo podman run --rm branch-comparator ./build/package-comparator sisyphus p11 /
   }
 }
 ```
-#Project Structure
+# Project Structure
 ```
 alt-compare-branches/
 ├── CMakeLists.txt
