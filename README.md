@@ -44,6 +44,10 @@ sudo podman run --rm branch-comparator
 ```
 sudo podman run --rm branch-comparator ./build/package-comparator sisyphus p11 /app/custom_result.json
 ```
+
+# Library Usage
+The project provides a shared library `libpackagecompare.so` that can be used in other C++ projects.
+
 # Output Format
 ```
 {
